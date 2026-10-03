@@ -8,7 +8,16 @@ export default function ConfusionMatrix({ data }) {
       <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-inkMuted">
         Confusion matrix
       </p>
-      <div className="dp-scroll overflow-x-auto">
+      <div className="dp-scroll flex items-stretch gap-2 overflow-x-auto">
+        {/* "Actual" label lives OUTSIDE the table so it can never desync the
+            table's own column count between the header and body rows. */}
+        <div
+          className="flex shrink-0 items-center justify-center whitespace-nowrap pb-6 text-[10px] font-medium uppercase tracking-wide text-inkMuted"
+          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+        >
+          Actual
+        </div>
+
         <table className="border-collapse text-center text-xs">
           <thead>
             <tr>
@@ -32,15 +41,6 @@ export default function ConfusionMatrix({ data }) {
           <tbody>
             {matrix.map((row, i) => (
               <tr key={i}>
-                {i === 0 && (
-                  <th
-                    rowSpan={matrix.length}
-                    className="whitespace-nowrap p-2 pr-3 align-middle text-[10px] font-medium uppercase tracking-wide text-inkMuted"
-                    style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-                  >
-                    Actual
-                  </th>
-                )}
                 <th className="whitespace-nowrap p-2 pr-3 font-medium text-ink">{labels[i]}</th>
                 {row.map((val, j) => {
                   const intensity = val / max

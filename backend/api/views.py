@@ -67,7 +67,7 @@ class TargetAnalyzeView(APIView):
         serializer = TargetAnalysisRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-
+        
         df = _load_dataset_df(data["dataset_id"])
         analysis = dataset_service.analyze_target(df, data["target_column"], data["feature_columns"])
         return Response(analysis)

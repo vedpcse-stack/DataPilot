@@ -75,7 +75,7 @@ REST_FRAMEWORK = {
 # --------------------------------------------------------------------------
 # Uploads
 # --------------------------------------------------------------------------
-MAX_UPLOAD_SIZE_BYTES = 25 * 1024 * 1024  # 25 MB
+MAX_UPLOAD_SIZE_BYTES = 75 * 1024 * 1024  # 25 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = MAX_UPLOAD_SIZE_BYTES
 DATA_UPLOAD_MAX_MEMORY_SIZE = MAX_UPLOAD_SIZE_BYTES
 

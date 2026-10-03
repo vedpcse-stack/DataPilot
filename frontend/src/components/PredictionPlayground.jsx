@@ -44,18 +44,38 @@ export default function PredictionPlayground({
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featureColumns.map((col) => {
             const meta = metaFor(col)
-            const isNumeric = meta?.dtype === 'Numeric' || meta?.dtype === 'Boolean'
+            const isNumeric = meta?.dtype === 'Numeric'
+            const categories = meta?.categories
+
             return (
               <div key={col}>
                 <label className="mb-1.5 block text-xs font-medium text-inkMuted">{col}</label>
-                <input
-                  type={isNumeric ? 'number' : 'text'}
-                  step={isNumeric ? 'any' : undefined}
-                  value={inputs[col]}
-                  onChange={(e) => update(col, e.target.value)}
-                  placeholder={isNumeric ? '0' : 'value'}
-                  className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-ink outline-none focus:border-inkMuted"
-                />
+
+                {categories && categories.length > 0 ? (
+                  <select
+                    value={inputs[col]}
+                    onChange={(e) => update(col, e.target.value)}
+                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-ink outline-none focus:border-inkMuted"
+                  >
+                    <option value="" disabled>
+                      Select a value
+                    </option>
+                    {categories.map((val) => (
+                      <option key={val} value={val}>
+                        {val}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    type={isNumeric ? 'number' : 'text'}
+                    step={isNumeric ? 'any' : undefined}
+                    value={inputs[col]}
+                    onChange={(e) => update(col, e.target.value)}
+                    placeholder={isNumeric ? '0' : 'value'}
+                    className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-ink outline-none focus:border-inkMuted"
+                  />
+                )}
               </div>
             )
           })}

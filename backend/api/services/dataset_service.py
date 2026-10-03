@@ -77,14 +77,25 @@ def profile_dataset(df: pd.DataFrame, filename: str, file_size_bytes: int) -> di
     columns = []
     for col in df.columns:
         series = df[col]
-        columns.append(
-            {
-                "name": str(col),
-                "dtype": _column_dtype_label(series),
-                "unique_count": int(series.nunique(dropna=True)),
-                "missing_count": int(series.isna().sum()),
-            }
-        )
+        dtype_label = _column_dtype_label(series)
+        unique_count = int(series.nunique(dropna=True))
+
+        column_entry = {
+            "name": str(col),
+            "dtype": dtype_label,
+            "unique_count": unique_count,
+            "missing_count": int(series.isna().sum()),
+        }
+
+        # For low-cardinality categorical (or boolean) columns, send the
+        # actual distinct values too — the frontend uses this to render a
+        # dropdown at prediction time instead of a free-text field, so
+        # users can't mistype/mis-case a category the encoder never saw.
+        if dtype_label in ("Categorical", "Boolean") and unique_count <= 50:
+            values = sorted(series.dropna().astype(str).unique().tolist())
+            column_entry["categories"] = values
+
+        columns.append(column_entry)
 
     preview_df = df.head(MAX_COLUMNS_PREVIEW).replace({np.nan: None})
     preview_rows = preview_df.to_dict(orient="records")

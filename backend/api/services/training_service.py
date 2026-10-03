@@ -16,9 +16,9 @@ from api.services import metrics_service, preprocessing_service, visualization_s
 
 CLASSIFICATION_MODELS = {
     "knn": ("K-Nearest Neighbors", lambda: KNeighborsClassifier(n_neighbors=5)),
-    "decision_tree": ("Decision Tree", lambda: DecisionTreeClassifier(random_state=42)),
-    "random_forest": ("Random Forest", lambda: RandomForestClassifier(n_estimators=100, random_state=42)),
-    "svc": ("Support Vector Classifier", lambda: SVC(random_state=42)),
+    "decision_tree": ("Decision Tree", lambda: DecisionTreeClassifier(random_state=42, class_weight="balanced")),
+    "random_forest": ("Random Forest", lambda: RandomForestClassifier(n_estimators=200, random_state=42, class_weight="balanced")),
+    "svc": ("Support Vector Classifier", lambda: SVC(random_state=42, class_weight="balanced")),
 }
 
 REGRESSION_MODELS = {
