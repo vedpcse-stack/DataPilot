@@ -8,3 +8,9 @@ backend/tmp_storage/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+
+# Secrets and local files
+.env
+*.env
+.DS_Store
+.vscode/

@@ -16,7 +16,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # --------------------------------------------------------------------------
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-secret-key-change-me")
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    if h.strip()
+]
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -51,7 +55,13 @@ DATABASES = {}
 # --------------------------------------------------------------------------
 # CORS — the React dev server runs on a different port.
 # --------------------------------------------------------------------------
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
+    if o.strip()
+]
+# Locally (no env var set) allow everything so dev keeps working.
+CORS_ALLOW_ALL_ORIGINS = not CORS_ALLOWED_ORIGINS
 
 # --------------------------------------------------------------------------
 # DRF
@@ -75,7 +85,7 @@ REST_FRAMEWORK = {
 # --------------------------------------------------------------------------
 # Uploads
 # --------------------------------------------------------------------------
-MAX_UPLOAD_SIZE_BYTES = 75 * 1024 * 1024  # 25 MB
+MAX_UPLOAD_SIZE_BYTES = 30 * 1024 * 1024  # 25 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = MAX_UPLOAD_SIZE_BYTES
 DATA_UPLOAD_MAX_MEMORY_SIZE = MAX_UPLOAD_SIZE_BYTES
 
