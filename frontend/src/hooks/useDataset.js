@@ -63,7 +63,7 @@ export function useDataset() {
       setTargetError(err.message)
       setTargetStatus('error')
       setColumnsConfirmed(false)
-      throw err
+      throw null
     }
   }, [datasetId, featureColumns, targetColumn])
 

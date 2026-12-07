@@ -167,9 +167,9 @@ def analyze_target(df: pd.DataFrame, target_column: str, feature_columns) -> dic
 
     if task == "classification" and unique_count > 50:
         raise DataPilotError(
-            f"Target column '{target_column}' has {unique_count} distinct classes, which is too "
-            "many for classification. Choose a target with fewer categories, or a continuous "
-            "numeric target for regression."
+            f"'{target_column}' isn't a good column to predict. It has {unique_count} different "
+            "values, which is too many categories for a model to learn from. "
+            "Please select a different target column."
         )
 
     value_counts = non_null.value_counts().head(10)
